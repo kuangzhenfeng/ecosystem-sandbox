@@ -1,0 +1,21 @@
+{
+  "name": "ecosystem-sandbox",
+  "private": true,
+  "packageManager": "npm@11.7.0",
+  "workspaces": [
+    "apps/*",
+    "services/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n web,api -c cyan,green \"npm run dev:web\" \"npm run dev:api\"",
+    "dev:web": "npm run dev --workspace @sandbox/web",
+    "dev:api": "npm run dev --workspace @sandbox/api",
+    "build": "npm run build --workspace @sandbox/shared && npm run build --workspace @sandbox/sim && npm run build --workspace @sandbox/api && npm run build --workspace @sandbox/web",
+    "test": "npm run test --workspace @sandbox/sim"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "^5.8.3"
+  }
+}
